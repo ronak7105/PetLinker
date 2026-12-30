@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: petlinker
+      POSTGRES_USER: petlinker
+      POSTGRES_PASSWORD: petlinker
+    ports:
+      - "55432:5432"
+    volumes:
+      - petlinker_pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+
+volumes:
+  petlinker_pgdata:
+
