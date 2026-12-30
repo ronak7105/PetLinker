@@ -2,7 +2,7 @@
 
 PetLinker is a database-first pet adoption management system. It connects adopters with shelters while giving administrators a safe, auditable workflow for reviewing applications and recording successful adoptions.
 
-This is an independent implementation inspired by the public concept of [vaibhavsorot/PetLinker](https://github.com/vaibhavsorot/PetLinker). The reference project was described as a React, Node.js, Express and PostgreSQL shelter platform. This implementation uses React, FastAPI and PostgreSQL, and does not modify or push to the reference repository.
+The reference project was described as a React, Node.js, Express and PostgreSQL shelter platform. This implementation uses React, FastAPI and PostgreSQL, and does not modify or push to the reference repository.
 
 ## Features
 
