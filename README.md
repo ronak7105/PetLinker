@@ -25,6 +25,14 @@ FastAPI routes -> service layer -> SQLAlchemy connection pool
                     schema + views + functions + triggers
 ```
 
+## Public deployment
+
+- Frontend: https://petlinker.vercel.app
+- Backend API: https://petlinker-api.onrender.com
+- Database: hosted PostgreSQL on Neon
+
+The Vercel production build uses `VITE_API_URL=https://petlinker-api.onrender.com/api`. Render uses the hosted database connection string, a generated `JWT_SECRET`, and the Vercel origin in `FRONTEND_ORIGIN`; none of these secrets are stored in the repository.
+
 ## Relational model
 
 ```mermaid
@@ -110,7 +118,7 @@ FastAPI generates the complete OpenAPI reference at `/docs`.
 2. Deploy `backend/` to Render with `DATABASE_URL`, `JWT_SECRET` and `FRONTEND_ORIGIN` set.
 3. Deploy `frontend/` to Vercel with `VITE_API_URL` set to the deployed API `/api` URL.
 4. Configure production CORS and HTTPS-only cookies/tokens according to the host.
-5. Verify health, registration, login, application submission and approval against the public URLs before claiming the deployment is live.
+5. Verify health, registration, login, pet browsing, application submission, admin approval and adoption history against the public URLs before claiming the deployment is live.
 
 No deployment credentials or secrets are stored in this repository.
 
