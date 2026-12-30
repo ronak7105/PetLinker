@@ -46,6 +46,16 @@ class PetResponse(BaseModel):
     image_url: str | None = None
     status: str = "available"
     created_at: datetime
+    application_count: int = 0
+    favourite_count: int = 0
+
+
+class PetSearchResponse(BaseModel):
+    items: list[PetResponse]
+    total: int
+    page: int
+    page_size: int
+    pages: int
 
 
 class PetDetail(PetResponse):
@@ -86,11 +96,45 @@ class ApplicationResponse(BaseModel):
     message: str
     submitted_at: datetime
     reviewed_at: datetime | None = None
+    reviewed_by: int | None = None
     shelter: str
 
 
 class ApplicationReview(BaseModel):
-    status: Literal["approved", "rejected"]
+    status: Literal["under_review", "approved", "rejected"]
+    note: str | None = Field(default=None, max_length=1000)
+
+
+class ApplicationTimelineEvent(BaseModel):
+    event_id: int
+    application_id: int
+    event_type: str
+    from_status: str | None = None
+    to_status: str
+    changed_at: datetime
+    changed_by: int | None = None
+    note: str | None = None
+
+
+class FavouriteResponse(BaseModel):
+    pet_id: int
+    created_at: datetime
+
+
+class RecommendationResponse(PetResponse):
+    match_score: int
+    match_reason: str
+
+
+class ShelterResponse(BaseModel):
+    shelter_id: int
+    shelter_name: str
+    city: str
+    state: str
+    total_pets: int
+    available_pets: int
+    successful_adoptions: int
+    adoption_rate: float
 
 
 class StatsResponse(BaseModel):
@@ -100,4 +144,11 @@ class StatsResponse(BaseModel):
     pending_applications: int
     successful_adoptions: int
     monthly_adoptions: list[dict]
+    total_applications: int = 0
+    rejected_applications: int = 0
+    adoption_success_rate: float = 0
+    average_approval_hours: float = 0
+    popular_breeds: list[dict] = Field(default_factory=list)
+    popular_favourites: list[dict] = Field(default_factory=list)
+    shelter_rankings: list[dict] = Field(default_factory=list)
 

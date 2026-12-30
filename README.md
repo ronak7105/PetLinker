@@ -13,6 +13,11 @@ This is an independent implementation inspired by the public concept of [vaibhav
 - Admin dashboard for pet CRUD, application review and adoption statistics.
 - Normalized relational schema with constraints, indexes, triggers, views and stored functions.
 - Dedicated SQL examples for joins, aggregates, `EXISTS`/`NOT EXISTS`, correlated subqueries, CTEs and window functions.
+- Advanced pet discovery with multi-criteria filtering, popularity/application sorting and pagination.
+- Per-user favourites/watchlists with popularity counts and explainable recommendations.
+- Application lifecycle management with `under_review`, withdrawals, transition validation and immutable status history.
+- Shelter profiles, adoption-rate rankings and PostgreSQL-backed admin analytics.
+- Admin action auditing and a documented advanced SQL interview workbook.
 
 ## Architecture
 
@@ -49,6 +54,7 @@ erDiagram
 ```
 
 The schema is in [`database/schema.sql`](database/schema.sql), realistic records are in [`database/seed.sql`](database/seed.sql), and explainable examples are in [`database/queries.sql`](database/queries.sql).
+The additive production migration is [`database/migrations/001_advanced_features.sql`](database/migrations/001_advanced_features.sql), and the advanced SQL documentation is [`database/advanced_queries.sql`](database/advanced_queries.sql).
 
 ## Run locally
 
@@ -114,11 +120,11 @@ FastAPI generates the complete OpenAPI reference at `/docs`.
 
 ## Deployment checklist
 
-1. Create a hosted PostgreSQL database and run the two database scripts. The included [`render.yaml`](render.yaml) and [`vercel.json`](vercel.json) are production deployment manifests.
+1. Create a hosted PostgreSQL database, run the two base database scripts, then apply the additive migrations in `database/migrations/` in filename order. The included [`render.yaml`](render.yaml) and [`vercel.json`](vercel.json) are production deployment manifests.
 2. Deploy `backend/` to Render with `DATABASE_URL`, `JWT_SECRET` and `FRONTEND_ORIGIN` set.
 3. Deploy `frontend/` to Vercel with `VITE_API_URL` set to the deployed API `/api` URL.
 4. Configure production CORS and HTTPS-only cookies/tokens according to the host.
-5. Verify health, registration, login, pet browsing, application submission, admin approval and adoption history against the public URLs before claiming the deployment is live.
+5. Verify health, registration, login, pet browsing, favourites, recommendations, shelter statistics, application submission, admin approval and adoption history against the public URLs before claiming the deployment is live.
 
 No deployment credentials or secrets are stored in this repository.
 
