@@ -95,7 +95,7 @@ Open http://localhost:5173. Set `VITE_API_URL` only when the API is not at `http
 
 ## Demo accounts
 
-The seed script creates these accounts with the password `PetLinker123!`:
+The seed script creates these accounts:
 
 - Admin: `admin@petlinker.dev`
 - Adopter: `maya@example.com`
