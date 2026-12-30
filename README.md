@@ -106,9 +106,9 @@ FastAPI generates the complete OpenAPI reference at `/docs`.
 
 ## Deployment checklist
 
-1. Create a hosted PostgreSQL database and run the two database scripts.
-2. Deploy `backend/` to Render, Fly.io or another Python service with `DATABASE_URL`, `JWT_SECRET` and `FRONTEND_ORIGIN` set.
-3. Deploy `frontend/` to Vercel or Netlify with `VITE_API_URL` set to the deployed API `/api` URL.
+1. Create a hosted PostgreSQL database and run the two database scripts. The included [`render.yaml`](render.yaml) and [`vercel.json`](vercel.json) are production deployment manifests.
+2. Deploy `backend/` to Render with `DATABASE_URL`, `JWT_SECRET` and `FRONTEND_ORIGIN` set.
+3. Deploy `frontend/` to Vercel with `VITE_API_URL` set to the deployed API `/api` URL.
 4. Configure production CORS and HTTPS-only cookies/tokens according to the host.
 5. Verify health, registration, login, application submission and approval against the public URLs before claiming the deployment is live.
 
